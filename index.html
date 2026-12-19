@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú / Menu | La Comadre Mariscos</title>
+<meta name="description" content="Menú digital de La Comadre Mariscos, sabor nayarita en cada platillo. Digital menu of La Comadre Mariscos, Nayarit-style seafood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a1457;--violet:#6b2fa0;--orange:#e4572e;--gold:#f2b632;--sea:#1f6fb5;
+  --paper:#f7f3fc;--card:#ffffff;--text:#2b2338;--muted:#6a5f7d;--line:#e2d9f0;
+  --display:"Chango","Arial Black",Impact,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#160d33;--card:#22164a;--text:#f1ecfa;--muted:#b9acd6;--line:#3a2a6b;--ink:#f1ecfa}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--body);background:var(--paper);color:var(--text);line-height:1.45;padding-bottom:84px;-webkit-text-size-adjust:100%}
+.beads{height:16px;background:
+  linear-gradient(135deg,var(--orange) 25%,transparent 25%) -10px 0/20px 16px,
+  linear-gradient(225deg,var(--gold) 25%,transparent 25%) -10px 0/20px 16px,
+  linear-gradient(315deg,var(--orange) 25%,transparent 25%) 0 0/20px 16px,
+  linear-gradient(45deg,var(--sea) 25%,#2a1457 25%) 0 0/20px 16px}
+header{background:#2a1457;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px 28px;position:relative}
+.lang{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{font-family:var(--cond);font-weight:700;font-size:16px;background:transparent;color:var(--gold);border:0;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2a1457}
+.lang button:focus-visible,nav a:focus-visible,.btn:focus-visible,.wa:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pulpo{font-size:54px;line-height:1;margin-top:26px}
+header h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,10vw,56px);line-height:1;margin-top:10px;color:var(--gold);text-shadow:3px 3px 0 var(--violet)}
+header h1 span{display:block;font-size:.5em;color:#7fc4ff;text-shadow:2px 2px 0 var(--violet);margin-top:6px}
+.lema{font-family:var(--cond);font-weight:600;font-size:21px;margin-top:14px}
+.origen{font-size:14px;color:#cdbdf0;margin-top:2px}
+.horario{display:inline-block;margin-top:16px;font-family:var(--cond);font-weight:700;font-size:19px;background:var(--gold);color:#2a1457;padding:5px 16px;border-radius:999px}
+nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;padding-top:calc(env(safe-area-inset-top,0px) + 10px);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:var(--cond);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;padding:6px 16px;border-radius:999px;border:2px solid var(--violet);white-space:nowrap}
+nav a.on{background:var(--violet);color:#fff}
+main{max-width:720px;margin:0 auto;padding:8px 16px}
+section{padding-top:26px}
+h2{font-family:var(--display);font-weight:400;font-size:30px;color:var(--orange);line-height:1.1}
+.sub{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--violet);border-radius:10px;padding:13px 14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item h3{font-family:var(--cond);font-weight:700;font-size:21px;line-height:1.15;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
+.item p{font-size:15px;color:var(--muted);margin-top:5px}
+.price{flex:0 0 auto;font-family:var(--cond);font-weight:700;font-size:20px;background:var(--ink);color:var(--paper);padding:2px 12px;border-radius:999px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--sea);margin-top:6px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mini div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px dashed var(--line);font-family:var(--cond);font-weight:700;font-size:20px;color:var(--ink);text-transform:uppercase}
+.mini div:last-child{border-bottom:0}
+.mini b{color:var(--orange)}
+.visit{background:#2a1457;color:#fff;border-radius:14px;padding:22px 18px;margin-top:8px}
+.visit h2{color:var(--gold)}
+.visit p{color:#e3d8f7;font-size:16px;margin:10px 0 16px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-family:var(--cond);font-weight:700;font-size:21px;padding:13px;border-radius:999px}
+.btn.ta{background:#34e0a1;color:#0b2a20}
+.btn.gg{background:#fff;color:#2a1457}
+.hrs{margin-top:14px;font-family:var(--cond);font-weight:700;font-size:18px;color:var(--gold);text-align:center}
+footer{text-align:center;padding:34px 20px 20px;color:var(--muted);font-size:14px}
+footer a{color:var(--sea);font-weight:600}
+.wa{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:560px;margin:0 auto;z-index:30;background:#1fa855;color:#fff;text-decoration:none;font-family:var(--cond);font-weight:700;font-size:21px;text-align:center;padding:13px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="beads"></div>
+<header>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="es" aria-pressed="true">ES</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="pulpo" aria-hidden="true">🐙</div>
+  <h1>La Comadre <span>Mariscos</span></h1>
+  <p class="lema" data-t="lema"></p>
+  <p class="origen" data-t="origen"></p>
+  <p class="horario" data-t="horario"></p>
+</header>
+<div class="beads"></div>
+
+<nav id="nav"></nav>
+<main id="menu"></main>
+
+<footer>
+  <p data-t="precios"></p>
+  <p style="margin-top:10px" data-t="redes"></p>
+  <p style="margin-top:14px"><span data-t="creado"></span> <a id="ial" href="#">Infinity AI Lab</a></p>
+</footer>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" data-t="reservar"></a>
+
+<script>
+const TA  = "https://www.tripadvisor.com.mx/Restaurant_Review-g150793-d27315356-Reviews-La_Comadre_Mariscos-Puerto_Vallarta.html";
+const GG  = "https://share.google/CE3IJtbr9wwKd975X";
+
+const UI = {
+  es:{lema:"Sabor nayarita en cada platillo",origen:"De Nayarit para el mundo",horario:"Abierto de 8:00 am a 8:00 pm",
+      precios:"Precios en pesos mexicanos (MXN). Pueden cambiar sin previo aviso.",
+      redes:"Síguenos en Facebook: La Comadre “Desayunos y Mariscos” · TikTok: La Comadre Vallarta",
+      creado:"Menú digital creado por",reservar:"Reservar por WhatsApp",
+      waMsg:"Hola, quiero hacer una reservación",
+      iaMsg:"Hola, vi el menú digital de La Comadre y quiero uno para mi negocio",
+      t3:"Orden de 3",pz:"Precio por pieza"},
+  en:{lema:"Nayarit flavor in every dish",origen:"From Nayarit to the world",horario:"Open 8:00 am to 8:00 pm",
+      precios:"Prices in Mexican pesos (MXN). Subject to change without notice.",
+      redes:"Follow us on Facebook: La Comadre “Desayunos y Mariscos” · TikTok: La Comadre Vallarta",
+      creado:"Digital menu created by",reservar:"Reserve on WhatsApp",
+      waMsg:"Hello, I would like to make a reservation",
+      iaMsg:"Hello, I saw La Comadre's digital menu and I want one for my business",
+      t3:"Order of 3",pz:"Price per piece"}
+};
+
+const VISIT = {
+  es:{titulo:"Visítanos y opina",sub:"Tu opinión nos ayuda a seguir mejorando",
+      txt:"Gracias por acompañarnos. Si te gustó la comida y el sabor nayarita, cuéntale al mundo: tu reseña ayuda a que más personas nos encuentren en Puerto Vallarta.",
+      ta:"Ver nuestras reseñas en TripAdvisor",gg:"Encuéntranos en Google",hrs:"Abierto de 8:00 am a 8:00 pm",nav:"Opiniones"},
+  en:{titulo:"Visit us and leave a review",sub:"Your feedback helps us keep getting better",
+      txt:"Thank you for dining with us. If you enjoyed the food and the Nayarit flavor, tell the world: your review helps more people find us in Puerto Vallarta.",
+      ta:"Read our reviews on TripAdvisor",gg:"Find us on Google",hrs:"Open 8:00 am to 8:00 pm",nav:"Reviews"}
+};
+
+// item: [nombre, precio, descES, descEN, tag]
+const MENU = [
+ {id:"centro",es:["Al centro","Para compartir en la mesa"],en:["To share","For the table"],items:[
+  ["Chicharrón de atún",189,"Deliciosos trocitos de atún harinados, salseados y fritos que te van a encantar.","Delicious floured tuna bites, tossed in sauce and fried. You'll love them."],
+  ["Chicharrón de pulpo",225,"Deliciosos trocitos de pulpo harinados, salseados y fritos que te van a encantar.","Delicious floured octopus bites, tossed in sauce and fried. You'll love them."],
+  ["Molcajete de camarón seco con chiltepín",149,"","Dried shrimp molcajete with chiltepín chili."],
+  ["Camarones al vapor gigantes",225,"","Giant steamed shrimp."],
+  ["Camarones a la cucaracha",265,"","Cucaracha-style shrimp."],
+  ["Camarones chimichurri",269,"","Chimichurri shrimp."],
+  ["Camarones Miami",279,"Deliciosos y crujientes camarones rellenos de queso Philadelphia, empanizados y dorados, con un toque que te va a encantar. Acompañados de arroz.","Delicious, crispy shrimp stuffed with Philadelphia cream cheese, breaded and golden-fried, with a touch you'll love. Served with rice."],
+  ["Guacamole",145,"","Guacamole."],
+  ["Guacamole atundido",210,"Delicioso guacamole decorado y preparado con finos trozos de atún en salsa negra.","Delicious guacamole topped and mixed with fine pieces of tuna in black sauce."],
+  ["Empanadas de camarón con queso",215,"","Shrimp and cheese empanadas.","t3"],
+  ["Empanadas de camarón sin queso",199,"","Shrimp empanadas, no cheese.","t3"],
+  ["Empanadas de marlin",189,"","Marlin empanadas.","t3"],
+  ["Empanadas de pulpo",265,"","Octopus empanadas.","t3"],
+  ["Paté de camarón",239,"","Shrimp pâté."],
+  ["Salsa chiltepín",175,"Preparada en la mesa.","Prepared at your table."]
+ ]},
+ {id:"tradicional",es:["Lo tradicional","Los platos fuertes de la casa"],en:["The classics","Our main dishes"],items:[
+  ["Filete bañado",255,"Filete de dorado bañado con una salsa de crema al chipotle. Acompañado de arroz, papas y ensalada.","Mahi-mahi fillet covered in a creamy chipotle sauce. Served with rice, potatoes and salad."],
+  ["Chicharrón de pescado",289,"Crujiente filete de pescado frito al estilo Samao. Acompañado de arroz, papas y ensalada.","Crispy fried fish fillet, Samao style. Served with rice, potatoes and salad."],
+  ["Momias enchipotladas",289,"Deliciosos camarones rellenos de queso cheddar, envueltos en tocino y bañados con una salsa chipotle cremosita exclusiva de La Comadre. Acompañados de arroz, papas y ensalada.","Delicious shrimp stuffed with cheddar, wrapped in bacon and covered in La Comadre's exclusive creamy chipotle sauce. Served with rice, potatoes and salad."],
+  ["Camarones empanizados",249,"","Breaded shrimp."],
+  ["Camarones a la diabla",245,"","Shrimp in spicy devil sauce."],
+  ["Camarones al ajo",245,"","Garlic shrimp."],
+  ["Camarones a la BBQ",245,"","BBQ shrimp."],
+  ["Camarones merequetengue",265,"Ricos camarones salteados en ajo y mantequilla, chile morrón, cebolla y revueltos en queso cheddar sazonado con trocitos de tocino.","Shrimp sautéed in garlic and butter with bell pepper and onion, mixed with seasoned cheddar and bacon bits."],
+  ["Camarones hawaianos",265,"Ricos camarones salteados en ajo y mantequilla, chile morrón, cebolla y revueltos en queso cheddar y piña.","Shrimp sautéed in garlic and butter with bell pepper and onion, mixed with cheddar and pineapple."],
+  ["Camarones al coco",265,"","Coconut shrimp."],
+  ["Filete de pescado (dorado) al gusto",245,"","Mahi-mahi fillet, cooked your way."],
+  ["Pargo frito",249,"Delicioso y crujiente, entero frito. Acompañado de arroz, papas ensaladas, guacamole y tortillas.","Delicious and crispy whole fried snapper. Served with rice, potato salad, guacamole and tortillas."],
+  ["Filete relleno",310,"Delicioso filete de pescado relleno de camarones con queso cheddar, envuelto en un crujiente tocino y bañado en una salsa a la crema con ajo.","Delicious fish fillet stuffed with shrimp and cheddar, wrapped in crispy bacon and covered in a garlic cream sauce."],
+  ["Tacos capeados",69,"Camarón o pescado.","Shrimp or fish.","pz"]
+ ]},
+ {id:"tostadas",es:["La Tostadi’e","Tostadas de la casa"],en:["La Tostadi’e","House tostadas"],items:[
+  ["La Calluda",179,"Base de paté de camarón, callo de hacha y camarón, bañada en una salsa especial roja con clamato y chiltepín.","Shrimp pâté base with scallop and shrimp, covered in a special red sauce with clamato and chiltepín chili."],
+  ["La Angy",155,"Ceviche de pescado a cuadritos, camarón cocido, camarón crudo y atún en una salsa de aguachile verde.","Diced fish ceviche, cooked shrimp, raw shrimp and tuna in a green aguachile sauce."],
+  ["La Keni",147,"Base de paté de camarón, montada en cueritos con una salsa negra y un toque de salsa macha.","Shrimp pâté base on pork rind strips, with black sauce and a touch of macha sauce."],
+  ["La Romo",159,"Base de paté de camarón, acompañada de camarón cocido, crudo y pulpo, bañadas en una salsa chipotle.","Shrimp pâté base with cooked shrimp, raw shrimp and octopus, covered in chipotle sauce."],
+  ["La Comadre",255,"Base de 3 tostadas de pescado sierra, montadas en deliciosos y frescos mariscos: camarón cocido, camarón crudo, camarón seco molido, calamar, callo de almeja y pulpo.","3 Spanish mackerel tostadas topped with fresh seafood: cooked shrimp, raw shrimp, ground dried shrimp, squid, clam and octopus."],
+  ["La Única",269,"Base de 3 tostadas de pescado sierra con los mismos mariscos frescos, bañadas en una salsa negra especial, picosita, única e inigualable.","3 Spanish mackerel tostadas with the same fresh seafood, covered in a special spicy black sauce, one of a kind."],
+  ["La Hulk",269,"Base de 3 tostadas de pescado sierra con camarón cocido, camarón crudo, camarón seco molido, calamar, callo de almeja y pulpo, bañadas en una salsa de aguacate con chile serrano y cilantro.","3 Spanish mackerel tostadas with cooked shrimp, raw shrimp, ground dried shrimp, squid, clam and octopus, covered in avocado sauce with serrano chili and cilantro."],
+  ["La Olokun",178,"Base de ceviche de pescado sierra con mayonesa, montada en cuadritos de atún, camarón cocido, camarón crudo y camarón seco, coronados con un callito de hacha.","Spanish mackerel ceviche with mayo, topped with diced tuna, cooked, raw and dried shrimp, crowned with a small scallop."],
+  ["La Mazatleca",175,"Base de ceviche de sierra, medallón de atún en cuadritos bañados en salsa negra especial de la casa, coronados con 2 camarones capeados y salsa chipotle.","Spanish mackerel ceviche base with diced tuna in our special black house sauce, topped with 2 battered shrimp and chipotle sauce."],
+  ["La Chipocluda",165,"Camarones cocidos, pulpo y calamar salteados en ajo, sal y pimienta, bañados en una salsa de chipotle cremosita y picosita.","Cooked shrimp, octopus and squid sautéed in garlic, salt and pepper, covered in a creamy, spicy chipotle sauce."],
+  ["La Culichi",169,"Camarón cocido, camarón crudo, camarón seco, callo de hacha, pepino y cebolla morada, con aguachile negro especial y salsa macha.","Cooked, raw and dried shrimp, scallop, cucumber and red onion, with special black aguachile and macha sauce."],
+  ["La Pulposa",159,"Camarón crudo, pulpo y calamar bañados en una salsa roja con clamato.","Raw shrimp, octopus and squid covered in a red sauce with clamato."],
+  ["La Huichola",149,"Camarón crudo, calamar y atún bañados en un preparado de salsa huichol con clamato y salsas negras.","Raw shrimp, squid and tuna covered in huichol sauce with clamato and black sauces."]
+ ]},
+ {id:"sueltas",mini:true,es:["Tostadas sueltas","Arma la tuya, por pieza"],en:["Single tostadas","Build your own, per piece"],items:[
+  ["Camarón cocido",69,"","Cooked shrimp"],
+  ["Camarón crudo",69,"","Raw shrimp"],
+  ["Aguachile de camarón (negro, rojo o verde)",75,"","Shrimp aguachile (black, red or green)"],
+  ["Camarón seco",72,"","Dried shrimp"],
+  ["Pulpo",90,"","Octopus"],
+  ["Calamar",60,"","Squid"],
+  ["Marlin",60,"","Marlin"],
+  ["Callo de almeja",68,"","Clam"],
+  ["Paté de camarón",48,"","Shrimp pâté"],
+  ["Ceviche de sierra con mayonesa",45,"","Spanish mackerel ceviche with mayo"],
+  ["Ceviche de pescado",45,"","Fish ceviche"]
+ ]}
+];
+
+let lang = "es";
+try { lang = localStorage.getItem("lang") || ((navigator.language||"es").toLowerCase().startsWith("en") ? "en" : "es"); } catch(e){ lang = (navigator.language||"es").toLowerCase().startsWith("en") ? "en" : "es"; }
+
+const nav = document.getElementById("nav");
+const menu = document.getElementById("menu");
+
+function render(){
+  const u = UI[lang], v = VISIT[lang], en = lang === "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = u[el.dataset.t]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.getElementById("wa").href = "https://wa.me/523112697074?text=" + encodeURIComponent(u.waMsg);
+  document.getElementById("ial").href = "https://wa.me/523223058485?text=" + encodeURIComponent(u.iaMsg);
+
+  nav.innerHTML = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}">${c[lang][0]}</a>`).join("") +
+                  `<a href="#opiniones" data-id="opiniones">${v.nav}</a>`;
+
+  let html = "";
+  MENU.forEach(c => {
+    html += `<section id="${c.id}"><h2>${c[lang][0]}</h2><p class="sub">${c[lang][1]}</p>`;
+    if (c.mini) {
+      html += `<div class="mini">` + c.items.map(i => `<div><span>${en ? i[3] : i[0]}</span><b>$${i[1]}</b></div>`).join("") + `</div>`;
+    } else {
+      html += c.items.map(i => {
+        const d = en ? i[3] : i[2];
+        return `<article class="item"><div class="top"><h3>${i[0]}</h3><span class="price">$${i[1]}</span></div>${d ? `<p>${d}</p>` : ""}${i[4] ? `<span class="tag">${u[i[4]]}</span>` : ""}</article>`;
+      }).join("");
+    }
+    html += `</section>`;
+  });
+  html += `<section id="opiniones"><div class="visit"><h2>${v.titulo}</h2><p>${v.txt}</p>
+    <div class="btns">
+      <a class="btn ta" href="${TA}" target="_blank" rel="noopener">${v.ta}</a>
+      <a class="btn gg" href="${GG}" target="_blank" rel="noopener">${v.gg}</a>
+    </div><p class="hrs">${v.hrs}</p></div></section>`;
+  menu.innerHTML = html;
+  observe();
+}
+
+let io;
+function observe(){
+  if (io) io.disconnect();
+  const links = [...nav.querySelectorAll("a")];
+  io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle("on", l.dataset.id === e.target.id));
+      const a = nav.querySelector("a.on");
+      if (a) a.scrollIntoView({inline:"center", block:"nearest"});
+    }
+  }), {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll("section").forEach(s => io.observe(s));
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.l;
+  try { localStorage.setItem("lang", lang); } catch(e){}
+  render();
+}));
+render();
+</script>
+</body>
+</html>
